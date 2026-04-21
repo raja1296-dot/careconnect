@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HPTMSYQYF0');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Raja Yadav portfolio - Computer Science student, web developer, and founder building emergency healthcare technology." />
+  <title>Raja Yadav | Portfolio</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+    :root {
+      --ink: #171717;
+      --muted: #595959;
+      --paper: #fbfbfb;
+      --line: #dddddd;
+      --red: #d71920;
+      --teal: #007d7a;
+      --green: #16823a;
+      --yellow: #f6c445;
+      --white: #ffffff;
+      --hero-overlay-strong: rgba(255, 255, 255, 0.96);
+      --hero-overlay-soft: rgba(255, 255, 255, 0.78);
+      --nav-bg: rgba(251, 251, 251, 0.9);
+      --panel-bg: rgba(255, 255, 255, 0.76);
+      --card-shadow: 0 12px 34px rgba(23, 23, 23, 0.07);
+      --deep-shadow: 0 24px 70px rgba(23, 23, 23, 0.16);
+      --body-copy: #303030;
+      --hero-copy: #333333;
+      --contact-copy: #dddddd;
+      --button-text: #ffffff;
+      --inverse-bg: #171717;
+      --inverse-text: #ffffff;
+    }
+
+    body.dark-mode {
+      --ink: #f5f5f5;
+      --muted: #b9b9b9;
+      --paper: #111111;
+      --line: #303030;
+      --white: #1b1b1b;
+      --hero-overlay-strong: rgba(17, 17, 17, 0.96);
+      --hero-overlay-soft: rgba(17, 17, 17, 0.78);
+      --nav-bg: rgba(17, 17, 17, 0.9);
+      --panel-bg: rgba(27, 27, 27, 0.82);
+      --card-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+      --deep-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+      --body-copy: #dddddd;
+      --hero-copy: #d2d2d2;
+      --contact-copy: #d8d8d8;
+      --button-text: #ffffff;
+      --inverse-bg: #050505;
+      --inverse-text: #f5f5f5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", Arial, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(23, 23, 23, 0.1);
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+    }
+
+    body.dark-mode .topbar {
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 32px));
+      min-height: 70px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0;
+      font-size: 1.05rem;
+    }
+
+    .brand span {
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      min-height: 42px;
+      padding: 9px 13px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--red);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      min-height: calc(100vh - 70px);
+      display: grid;
+      align-items: center;
+      padding: 56px 0 72px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, var(--hero-overlay-strong), var(--hero-overlay-soft)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80") center/cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 7px;
+      background: linear-gradient(90deg, var(--red), var(--teal), var(--yellow), var(--green));
+    }
+
+    .hero-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+      align-items: center;
+      gap: 46px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--red);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 3px;
+      background: var(--red);
+      border-radius: 8px;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(2.6rem, 7vw, 5.8rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+      font-weight: 800;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+      margin-top: 22px;
+      color: var(--hero-copy);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(23, 23, 23, 0.12);
+    }
+
+    .button.primary {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--button-text);
+    }
+
+    .button.secondary {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .hero-panel {
+      border: 1px solid rgba(23, 23, 23, 0.14);
+      border-radius: 8px;
+      background: var(--panel-bg);
+      box-shadow: var(--deep-shadow);
+      overflow: hidden;
+    }
+
+    body.dark-mode .hero-panel {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .race-strip {
+      height: 36px;
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      border-bottom: 1px solid rgba(23, 23, 23, 0.12);
+    }
+
+    .race-strip span:nth-child(odd) {
+      background: var(--ink);
+    }
+
+    .race-strip span:nth-child(even) {
+      background: var(--white);
+    }
+
+    .f1-scene {
+      padding: 34px 28px 22px;
+      min-height: 310px;
+      display: grid;
+      align-content: center;
+      gap: 18px;
+      background:
+        linear-gradient(180deg, rgba(0, 125, 122, 0.09), transparent 46%),
+        var(--white);
+    }
+
+    .f1-car {
+      width: min(460px, 100%);
+      margin: 0 auto;
+      filter: drop-shadow(0 18px 16px rgba(23, 23, 23, 0.22));
+      animation: carFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes carFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .panel-text {
+      display: grid;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .panel-text strong {
+      font-size: 1.05rem;
+    }
+
+    .panel-text p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .section {
+      padding: 84px 0;
+    }
+
+    .section.alt {
+      background: var(--white);
+      border-block: 1px solid var(--line);
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .kicker {
+      color: var(--teal);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .story {
+      font-size: 1.03rem;
+      color: var(--body-copy);
+      display: grid;
+      gap: 18px;
+    }
+
+    .quick-facts {
+      display: grid;
+      gap: 12px;
+    }
+
+    .fact {
+      border-left: 5px solid var(--red);
+      background: var(--white);
+      padding: 18px;
+      border-radius: 8px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .fact:nth-child(2) {
+      border-left-color: var(--teal);
+    }
+
+    .fact:nth-child(3) {
+      border-left-color: var(--yellow);
+    }
+
+    .fact span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .fact strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 1.05rem;
+    }
+
+    .skills-grid,
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .skill-card,
+    .project-card {
+      min-height: 172px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      padding: 22px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .skill-card h3,
+    .project-card h3 {
+      font-size: 1.16rem;
+      margin-bottom: 10px;
+    }
+
+    .skill-card p,
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .skill-card:nth-child(2) {
+      border-top: 5px solid var(--teal);
+    }
+
+    .skill-card:nth-child(3) {
+      border-top: 5px solid var(--yellow);
+    }
+
+    .skill-card:nth-child(4) {
+      border-top: 5px solid var(--green);
+    }
+
+    .skill-card:nth-child(5) {
+      border-top: 5px solid var(--red);
+    }
+
+    .skill-card:nth-child(6) {
+      border-top: 5px solid var(--ink);
+    }
+
+    .startup {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .startup-visual {
+      border-radius: 8px;
+      min-height: 460px;
+      background:
+        linear-gradient(180deg, rgba(23, 23, 23, 0.2), rgba(23, 23, 23, 0.55)),
+        url("https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1400&q=80") center/cover;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      color: var(--white);
+    }
+
+    .sos-card {
+      width: 100%;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #171717;
+      padding: 20px;
+    }
+
+    .sos-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .pulse {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 0 rgba(215, 25, 32, 0.48);
+      animation: pulse 1.7s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(215, 25, 32, 0.48); }
+      70% { box-shadow: 0 0 0 22px rgba(215, 25, 32, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(215, 25, 32, 0); }
+    }
+
+    .status-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .status-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .status-list strong {
+      color: #171717;
+    }
+
+    .startup-content {
+      display: grid;
+      gap: 18px;
+    }
+
+    .startup-content p {
+      color: var(--body-copy);
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .feature {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: var(--paper);
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .feature span {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .journey-grid,
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .opportunity-list,
+    .review-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .opportunity,
+    .review-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      padding: 20px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .opportunity strong,
+    .review-card strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .opportunity p,
+    .review-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .join-form,
+    .feedback-form {
+      display: grid;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      padding: 22px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .join-form .form-row label,
+    .feedback-form .form-row label {
+      color: var(--ink);
+    }
+
+    .join-form .form-row input,
+    .join-form .form-row select,
+    .join-form .form-row textarea,
+    .feedback-form .form-row input,
+    .feedback-form .form-row select,
+    .feedback-form .form-row textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      padding: 12px 14px;
+      outline: none;
+    }
+
+    .join-form .form-row select,
+    .feedback-form .form-row select {
+      appearance: none;
+    }
+
+    .join-form .form-row textarea,
+    .feedback-form .form-row textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .join-form .form-row input:focus,
+    .join-form .form-row select:focus,
+    .join-form .form-row textarea:focus,
+    .feedback-form .form-row input:focus,
+    .feedback-form .form-row select:focus,
+    .feedback-form .form-row textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(0, 125, 122, 0.18);
+    }
+
+    .radio-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .radio-option {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--body-copy);
+      cursor: pointer;
+      font-weight: 700;
+      padding: 12px;
+    }
+
+    .radio-option input {
+      margin-right: 8px;
+    }
+
+    .review-meta {
+      color: var(--teal);
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .join-form .form-note,
+    .feedback-form .form-note {
+      color: var(--muted);
+    }
+
+    .project-card.featured {
+      grid-column: span 2;
+      background: #171717;
+      color: #ffffff;
+      border-color: #171717;
+    }
+
+    .project-card.featured p {
+      color: #d8d8d8;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      border: 1px solid currentColor;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .contact {
+      background: var(--inverse-bg);
+      color: var(--inverse-text);
+      padding: 72px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .contact p {
+      color: var(--contact-copy);
+      max-width: 680px;
+      margin-top: 12px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .contact-links a {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      min-height: 46px;
+      padding: 11px 15px;
+      font-weight: 800;
+    }
+
+    .contact-links a:hover {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 22px;
+    }
+
+    .form-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-row label {
+      color: #f3f3f3;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .form-row input,
+    .form-row textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #171717;
+      font: inherit;
+      padding: 12px 14px;
+      outline: none;
+    }
+
+    .form-row textarea {
+      min-height: 132px;
+      resize: vertical;
+    }
+
+    .form-row input:focus,
+    .form-row textarea:focus {
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(246, 196, 69, 0.24);
+    }
+
+    .send-button {
+      justify-self: start;
+      border: 0;
+      border-radius: 8px;
+      background: var(--red);
+      color: #ffffff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 800;
+      min-height: 48px;
+      padding: 12px 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .send-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .form-note {
+      color: var(--contact-copy);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .honeypot {
+      display: none;
+    }
+
+    .mobile-explore {
+      display: none;
+    }
+
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--inverse-bg);
+      color: #cfcfcf;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 860px) {
+      .nav {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        min-height: auto;
+        padding: 14px 0 12px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .theme-toggle {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        flex: 0 0 auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+        padding: 8px 11px;
+        font-size: 0.88rem;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 42px 0 58px;
+        background:
+          linear-gradient(180deg, var(--hero-overlay-strong), var(--hero-overlay-soft)),
+          url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80") center/cover;
+      }
+
+      .hero-inner,
+      .about-grid,
+      .startup,
+      .journey-grid,
+      .feedback-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        gap: 32px;
+      }
+
+      .skills-grid,
+      .project-grid,
+      .feature-list,
+      .radio-group {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card.featured {
+        grid-column: auto;
+      }
+
+      .contact-links {
+        justify-content: flex-start;
+      }
+
+      .startup-visual {
+        min-height: 420px;
+      }
+
+      .mobile-explore {
+        display: block;
+        padding: 26px 0 18px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .mobile-explore-panel {
+        display: grid;
+        gap: 16px;
+      }
+
+      .mobile-explore h2 {
+        font-size: 1.55rem;
+        line-height: 1.08;
+      }
+
+      .mobile-explore p {
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      .mobile-section-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .mobile-section-button {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+        color: var(--ink);
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.94rem;
+        font-weight: 800;
+        min-height: 46px;
+        padding: 11px 12px;
+        text-align: left;
+      }
+
+      .mobile-section-button.is-active {
+        background: var(--red);
+        border-color: var(--red);
+        color: #ffffff;
+      }
+
+      main > .section,
+      main > .contact {
+        display: none;
+      }
+
+      main > .section.mobile-active,
+      main > .contact.mobile-active {
+        display: block;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav,
+      .wrap,
+      .hero-inner {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .brand {
+        font-size: 1rem;
+      }
+
+      .theme-toggle {
+        min-height: 38px;
+        padding: 8px 10px;
+        font-size: 0.82rem;
+      }
+
+      .nav-links {
+        gap: 8px;
+      }
+
+      .nav-links a {
+        padding: 7px 10px;
+        font-size: 0.82rem;
+      }
+
+      .section {
+        padding: 42px 0 52px;
+      }
+
+      .hero {
+        padding: 34px 0 48px;
+      }
+
+      .eyebrow {
+        gap: 8px;
+        font-size: 0.72rem;
+        margin-bottom: 14px;
+      }
+
+      .eyebrow::before {
+        width: 24px;
+      }
+
+      h1 {
+        font-size: clamp(2.15rem, 14vw, 3.35rem);
+        line-height: 1;
+      }
+
+      h2 {
+        font-size: clamp(1.75rem, 9vw, 2.35rem);
+        line-height: 1.08;
+      }
+
+      .hero-copy,
+      .lead,
+      .story,
+      .startup-content p {
+        font-size: 0.98rem;
+      }
+
+      .actions,
+      .contact-links {
+        flex-direction: column;
+      }
+
+      .button,
+      .contact-links a,
+      .send-button {
+        width: 100%;
+      }
+
+      .hero-panel {
+        box-shadow: var(--card-shadow);
+      }
+
+      .race-strip {
+        height: 24px;
+        grid-template-columns: repeat(10, 1fr);
+      }
+
+      .race-strip span:nth-child(n + 11) {
+        display: none;
+      }
+
+      .f1-scene {
+        min-height: 224px;
+        padding: 22px 14px 18px;
+        gap: 12px;
+      }
+
+      .panel-text strong {
+        font-size: 0.98rem;
+      }
+
+      .panel-text p,
+      .skill-card p,
+      .project-card p,
+      .opportunity p,
+      .review-card p,
+      .feature span {
+        font-size: 0.92rem;
+      }
+
+      .section-heading {
+        margin-bottom: 24px;
+      }
+
+      .mobile-explore {
+        padding: 22px 0 14px;
+      }
+
+      .mobile-section-menu {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-section-button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 48px;
+      }
+
+      .mobile-section-button::after {
+        content: "Open";
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .mobile-section-button.is-active::after {
+        color: #ffffff;
+        content: "Showing";
+      }
+
+      .skill-card,
+      .project-card,
+      .opportunity,
+      .review-card,
+      .join-form,
+      .feedback-form,
+      .contact-form {
+        padding: 18px;
+      }
+
+      .skill-card,
+      .project-card {
+        min-height: auto;
+      }
+
+      .startup {
+        gap: 26px;
+      }
+
+      .startup-visual {
+        min-height: 340px;
+        padding: 12px;
+        background-position: center;
+      }
+
+      .sos-card {
+        padding: 16px;
+      }
+
+      .sos-top {
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .pulse {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 auto;
+      }
+
+      .status-list li {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2px;
+        font-size: 0.9rem;
+      }
+
+      .feature-list {
+        gap: 10px;
+      }
+
+      .radio-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 11px;
+      }
+
+      .radio-option input {
+        margin: 5px 0 0;
+        flex: 0 0 auto;
+      }
+
+      .tag-row {
+        gap: 7px;
+      }
+
+      .tag {
+        padding: 5px 8px;
+        font-size: 0.78rem;
+      }
+
+      .contact {
+        padding: 54px 0;
+      }
+
+      footer {
+        font-size: 0.86rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .nav,
+      .wrap,
+      .hero-inner {
+        width: min(100% - 20px, 1120px);
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        font-size: 1.58rem;
+      }
+
+      .button,
+      .contact-links a,
+      .send-button {
+        padding-inline: 12px;
+      }
+
+      .skill-card,
+      .project-card,
+      .opportunity,
+      .review-card,
+      .join-form,
+      .feedback-form,
+      .contact-form {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#">Raja<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#startup">Startup</a>
+        <a href="#join">Join</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Computer Science Student</p>
+          <h1 id="intro-title">Building useful web products with speed, style, and purpose.</h1>
+          <p class="hero-copy">
+            I am Raja Yadav, a B.Tech Computer Science student focused on front-end development,
+            problem solving, and product ideas that can help real people in urgent moments.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#startup">View Startup Work</a>
+            <a class="button secondary" href="#join">Join the Mission</a>
+            <a class="button secondary" href="#contact">Contact Me</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Formula 1 inspiration card">
+          <div class="race-strip" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="f1-scene">
+            <svg class="f1-car" viewBox="0 0 720 300" role="img" aria-label="Red Formula 1 car illustration">
+              <path d="M135 190h425c27 0 52-13 67-36l28-43c6-9 0-21-11-21H514c-42 0-79-24-97-62l-8-17h-76l23 77H205l-56-51H71l61 91-64 38c-10 6-6 24 6 24h61Z" fill="#d71920" />
+              <path d="M230 116h148l-15-50h-74l-59 50Z" fill="#171717" />
+              <path d="M382 114h137c33 0 64 15 84 42l12 16h-99c-29 0-57-12-77-34l-57-24Z" fill="#ffffff" opacity="0.92" />
+              <path d="M71 89h91l54 49H103L71 89Z" fill="#171717" />
+              <path d="M575 90h86l-42 47h-64l20-47Z" fill="#171717" />
+              <path d="M258 173h179" stroke="#ffffff" stroke-width="16" stroke-linecap="round" />
+              <circle cx="205" cy="202" r="57" fill="#171717" />
+              <circle cx="205" cy="202" r="27" fill="#ffffff" />
+              <circle cx="205" cy="202" r="12" fill="#171717" />
+              <circle cx="555" cy="202" r="57" fill="#171717" />
+              <circle cx="555" cy="202" r="27" fill="#ffffff" />
+              <circle cx="555" cy="202" r="12" fill="#171717" />
+              <path d="M20 231h675" stroke="#171717" stroke-width="8" stroke-linecap="round" opacity="0.16" />
+            </svg>
+            <div class="panel-text">
+              <strong>Formula 1 mindset</strong>
+              <p>Clean systems, quick decisions, and constant improvement.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="mobile-explore" aria-labelledby="mobile-explore-title">
+      <div class="wrap mobile-explore-panel">
+        <div>
+          <p class="kicker">Explore</p>
+          <h2 id="mobile-explore-title">Choose what you want to see.</h2>
+          <p>Tap one option and that part of the portfolio will open below.</p>
+        </div>
+        <div class="mobile-section-menu" aria-label="Mobile section menu">
+          <button class="mobile-section-button is-active" type="button" data-mobile-target="about">About Me</button>
+          <button class="mobile-section-button" type="button" data-mobile-target="skills">Skills</button>
+          <button class="mobile-section-button" type="button" data-mobile-target="startup">Startup</button>
+          <button class="mobile-section-button" type="button" data-mobile-target="join">Join Team</button>
+          <button class="mobile-section-button" type="button" data-mobile-target="feedback">Feedback</button>
+          <button class="mobile-section-button" type="button" data-mobile-target="projects">Projects</button>
+          <button class="mobile-section-button" type="button" data-mobile-target="contact">Contact</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mobile-active" id="about">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">About Me</p>
+          <h2>I like turning ideas into interfaces people can actually use.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="story">
+            <p>
+              I am currently pursuing B.Tech in Computer Science and building my foundation in
+              HTML, CSS, JavaScript, responsive design, and logical problem solving. I enjoy
+              learning by making projects, improving them, and understanding how a small idea can
+              become a better user experience.
+            </p>
+            <p>
+              My goal is to become a professional full-stack developer. I am especially interested
+              in products that solve real-life problems, from emergency healthcare access to clean,
+              fast digital experiences.
+            </p>
+            <p>
+              Outside technology, I am also interested in fashion, sneakers, watches, cars, and
+              perfumes. That style side helps me care about details, presentation, and the feeling
+              a product creates.
+            </p>
+          </div>
+          <div class="quick-facts" aria-label="Quick facts">
+            <div class="fact">
+              <span>Current Role</span>
+              <strong>B.Tech Computer Science Student</strong>
+            </div>
+            <div class="fact">
+              <span>Focus</span>
+              <strong>Web Development and Product Building</strong>
+            </div>
+            <div class="fact">
+              <span>Mission</span>
+              <strong>Use technology for urgent, practical help</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="skills">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">Skills</p>
+          <h2>Growing into a developer who can design, build, and improve.</h2>
+          <p class="lead">These are the areas I am actively learning and practicing through projects.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>HTML5</h3>
+            <p>Writing clear page structure with semantic sections, accessible labels, and clean content hierarchy.</p>
+          </article>
+          <article class="skill-card">
+            <h3>CSS3</h3>
+            <p>Creating responsive layouts, polished spacing, stable components, and professional visual systems.</p>
+          </article>
+          <article class="skill-card">
+            <h3>JavaScript</h3>
+            <p>Building interactive behavior, handling page logic, and learning how dynamic web apps work.</p>
+          </article>
+          <article class="skill-card">
+            <h3>Product Thinking</h3>
+            <p>Looking at user problems, planning useful features, and connecting design decisions to real needs.</p>
+          </article>
+          <article class="skill-card">
+            <h3>Problem Solving</h3>
+            <p>Breaking complex ideas into smaller steps and improving solutions through steady practice.</p>
+          </article>
+          <article class="skill-card">
+            <h3>Full-Stack Path</h3>
+            <p>Learning how front-end, back-end, databases, and deployment come together in complete products.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="startup">
+      <div class="wrap startup">
+        <div class="startup-visual" aria-label="Emergency healthcare concept image">
+          <div class="sos-card">
+            <div class="sos-top">
+              <div>
+                <p class="kicker">Emergency SOS</p>
+                <h3>CareConnect</h3>
+              </div>
+              <div class="pulse" aria-hidden="true"></div>
+            </div>
+            <ul class="status-list">
+              <li><span>Patient Alert</span><strong>Active</strong></li>
+              <li><span>Nearest Doctor</span><strong>Matching</strong></li>
+              <li><span>Emergency Contact</span><strong>Notified</strong></li>
+            </ul>
+          </div>
+        </div>
+        <div class="startup-content">
+          <p class="kicker">Startup Work</p>
+          <h2>CareConnect is my emergency healthcare startup idea.</h2>
+          <p>
+            I am working on a medical problem-solving platform that connects patients with doctors
+            during emergencies. The idea is simple: when a patient needs urgent help, they should be
+            able to send an SOS, share key details, and reach the right medical support faster.
+          </p>
+          <p>
+            The product vision includes emergency alerts, nearby doctor discovery, patient details,
+            live request status, and quick communication so the first few minutes are not wasted.
+          </p>
+          <div class="feature-list">
+            <div class="feature">
+              <strong>SOS for Patients</strong>
+              <span>One urgent action to request medical help during a critical situation.</span>
+            </div>
+            <div class="feature">
+              <strong>Doctor Matching</strong>
+              <span>Connect patients with available doctors based on urgency and location.</span>
+            </div>
+            <div class="feature">
+              <strong>Emergency Details</strong>
+              <span>Share symptoms, contact information, and basic patient data quickly.</span>
+            </div>
+            <div class="feature">
+              <strong>Real-Time Status</strong>
+              <span>Track whether the request is sent, accepted, and being handled.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="join">
+      <div class="wrap journey-grid">
+        <div>
+          <div class="section-heading">
+            <p class="kicker">Join the Journey</p>
+            <h2>I am looking for doctors, co-founders, and a serious startup team.</h2>
+            <p class="lead">
+              CareConnect needs people who understand healthcare, technology, operations, and the
+              pressure of emergency response. If you believe this mission matters, connect with me.
+            </p>
+          </div>
+          <div class="opportunity-list">
+            <article class="opportunity">
+              <strong>Doctors and Medical Advisors</strong>
+              <p>Guide the emergency workflow, patient safety, symptoms, response process, and real medical needs.</p>
+            </article>
+            <article class="opportunity">
+              <strong>Co-Founder</strong>
+              <p>Build the company vision, product strategy, partnerships, and early execution with me.</p>
+            </article>
+            <article class="opportunity">
+              <strong>Team Members</strong>
+              <p>Join across development, design, marketing, research, operations, and community building.</p>
+            </article>
+          </div>
+        </div>
+
+        <form class="join-form" action="https://formsubmit.co/yadavraja.914296@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="CareConnect join request" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input class="honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+          <div class="form-row">
+            <label for="joinName">Your Name</label>
+            <input id="joinName" name="name" type="text" placeholder="Enter your name" required />
+          </div>
+          <div class="form-row">
+            <label for="joinEmail">Your Email</label>
+            <input id="joinEmail" name="email" type="email" placeholder="Enter your email" required />
+          </div>
+          <div class="form-row">
+            <label for="joinRole">How do you want to join?</label>
+            <select id="joinRole" name="role" required>
+              <option value="">Select one option</option>
+              <option>Doctor / Medical Advisor</option>
+              <option>Co-Founder</option>
+              <option>Developer</option>
+              <option>Designer</option>
+              <option>Marketing / Growth</option>
+              <option>Operations / Partnerships</option>
+              <option>Investor / Mentor</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="joinExperience">Your Experience</label>
+            <textarea id="joinExperience" name="experience" placeholder="Tell me your skills, background, and why you want to join CareConnect." required></textarea>
+          </div>
+          <button class="send-button" type="submit">Send Join Request</button>
+          <p class="form-note">I will receive your details by email and can reply directly.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="feedback">
+      <div class="wrap feedback-grid">
+        <div>
+          <div class="section-heading">
+            <p class="kicker">Rate the Idea</p>
+            <h2>Tell me if CareConnect would be useful for you.</h2>
+            <p class="lead">
+              Patients, families, doctors, and students can share honest feedback. Your rating,
+              idea, and review will help me improve the product direction.
+            </p>
+          </div>
+          <div class="review-list">
+            <article class="review-card">
+              <p class="review-meta">Example feedback</p>
+              <strong>Useful for emergency families</strong>
+              <p>Finding a doctor fast during panic is a real problem. Location and SOS status would make this stronger.</p>
+            </article>
+            <article class="review-card">
+              <p class="review-meta">Example feedback</p>
+              <strong>Doctors need trust and verification</strong>
+              <p>The idea can work well if doctors are verified and patients can share basic health details safely.</p>
+            </article>
+          </div>
+        </div>
+
+        <form class="feedback-form" action="https://formsubmit.co/yadavraja.914296@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="CareConnect idea rating and review" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input class="honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+          <div class="form-row">
+            <label for="reviewName">Your Name</label>
+            <input id="reviewName" name="name" type="text" placeholder="Enter your name" required />
+          </div>
+          <div class="form-row">
+            <label for="reviewEmail">Your Email</label>
+            <input id="reviewEmail" name="email" type="email" placeholder="Enter your email" required />
+          </div>
+          <div class="form-row">
+            <label for="reviewRole">Who are you?</label>
+            <select id="reviewRole" name="visitor_type" required>
+              <option value="">Select one option</option>
+              <option>Patient</option>
+              <option>Family member</option>
+              <option>Doctor</option>
+              <option>Medical student</option>
+              <option>Developer</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Is this idea useful?</label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="useful" value="Yes, very useful" required /> Yes, very useful</label>
+              <label class="radio-option"><input type="radio" name="useful" value="Maybe useful" /> Maybe useful</label>
+              <label class="radio-option"><input type="radio" name="useful" value="Needs improvement" /> Needs improvement</label>
+              <label class="radio-option"><input type="radio" name="useful" value="Not useful for me" /> Not useful for me</label>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="rating">Rating</label>
+            <select id="rating" name="rating" required>
+              <option value="">Choose rating</option>
+              <option>5 - Excellent idea</option>
+              <option>4 - Very useful</option>
+              <option>3 - Good but needs work</option>
+              <option>2 - Not clear yet</option>
+              <option>1 - Not useful</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="reviewMessage">Your Idea or Review</label>
+            <textarea id="reviewMessage" name="review" placeholder="Tell me what is useful, what is missing, and how I can improve CareConnect." required></textarea>
+          </div>
+          <button class="send-button" type="submit">Send Rating and Review</button>
+          <p class="form-note">Your rating and review will be sent directly to my inbox.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section alt" id="projects">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">Projects</p>
+          <h2>Work that shows where I am going next.</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project-card featured">
+            <h3>CareConnect Emergency Healthcare Platform</h3>
+            <p>
+              A startup concept focused on patient SOS requests, doctor connection, emergency data,
+              and faster medical response during urgent health problems.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Healthcare</span>
+              <span class="tag">SOS</span>
+              <span class="tag">Startup</span>
+              <span class="tag">Web App</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <h3>Personal Portfolio</h3>
+            <p>A responsive portfolio built to present skills, interests, startup work, and contact details professionally.</p>
+            <div class="tag-row">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <h3>Learning Projects</h3>
+            <p>Small web experiments made while practicing layouts, interaction, JavaScript basics, and UI polish.</p>
+            <div class="tag-row">
+              <span class="tag">Practice</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2>Let us build something useful.</h2>
+          <p>
+            I am open to learning opportunities, project collaboration, and conversations around
+            web development, healthcare technology, and startup ideas.
+          </p>
+          <div class="contact-links" aria-label="Profile links">
+            <a href="mailto:yadavraja.914296@gmail.com?subject=Portfolio%20Contact">Email Directly</a>
+            <a href="#" aria-label="LinkedIn profile">LinkedIn</a>
+            <a href="#" aria-label="GitHub profile">GitHub</a>
+          </div>
+        </div>
+        <form class="contact-form" action="https://formsubmit.co/yadavraja.914296@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New portfolio contact message" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input class="honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+          <div class="form-row">
+            <label for="visitorName">Your Name</label>
+            <input id="visitorName" name="name" type="text" placeholder="Enter your name" required />
+          </div>
+          <div class="form-row">
+            <label for="visitorEmail">Your Email</label>
+            <input id="visitorEmail" name="email" type="email" placeholder="Enter your email" required />
+          </div>
+          <div class="form-row">
+            <label for="visitorMessage">Message</label>
+            <textarea id="visitorMessage" name="message" placeholder="Write your message here" required></textarea>
+          </div>
+          <button class="send-button" type="submit">Send Message</button>
+          <p class="form-note">Your message will be sent directly to my inbox.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Raja Yadav. Built with focus, practice, and purpose.</p>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.querySelector(".theme-toggle");
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    function setTheme(isDark) {
+      document.body.classList.toggle("dark-mode", isDark);
+      themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+    }
+
+    setTheme(savedTheme ? savedTheme === "dark" : prefersDark);
+
+    themeToggle.addEventListener("click", () => {
+      setTheme(!document.body.classList.contains("dark-mode"));
+    });
+
+    const mobileSectionButtons = document.querySelectorAll(".mobile-section-button");
+    const mobileSections = document.querySelectorAll("main > .section, main > .contact");
+    const mobileExplore = document.querySelector(".mobile-explore");
+
+    function showMobileSection(sectionId, shouldScroll = true) {
+      const targetSection = document.getElementById(sectionId);
+
+      if (!targetSection) {
+        return;
+      }
+
+      mobileSections.forEach((section) => {
+        section.classList.toggle("mobile-active", section === targetSection);
+      });
+
+      mobileSectionButtons.forEach((button) => {
+        const isActive = button.dataset.mobileTarget === sectionId;
+        button.classList.toggle("is-active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+
+      if (shouldScroll && window.matchMedia("(max-width: 860px)").matches) {
+        targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    mobileSectionButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.classList.contains("is-active")));
+      button.addEventListener("click", () => {
+        showMobileSection(button.dataset.mobileTarget);
+      });
+    });
+
+    document.querySelectorAll('.nav-links a[href^="#"], .actions a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        const sectionId = link.getAttribute("href").slice(1);
+
+        if (window.matchMedia("(max-width: 860px)").matches) {
+          showMobileSection(sectionId, false);
+          setTimeout(() => {
+            const target = sectionId === "about" ? mobileExplore : document.getElementById(sectionId);
+            target?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 0);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
